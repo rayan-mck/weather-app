@@ -6,7 +6,7 @@ async function getWeather(city) {
   const geoData = await geoRes.json();
 
   if (!geoData.results) {
-    console.log("City not found");
+    result.textContent = "City not found";
     return;
   }
 
@@ -18,7 +18,21 @@ async function getWeather(city) {
   );
   const weatherData = await weatherRes.json();
 
-  console.log(name, country, weatherData.current);
-}
+const current = weatherData.current;
+  result.innerHTML = `
+    <h2>${name}, ${country}</h2>
+    <p>Temperature: ${current.temperature_2m}°C</p>
+    <p>Wind: ${current.wind_speed_10m} km/h</p>
+  `;}
 
-getWeather("Riyadh");
+// 1. Get the elements from the page
+const form = document.getElementById("search-form");
+const cityInput = document.getElementById("city-input");
+const result = document.getElementById("result");
+
+// 2. Listen for the form being submitted (button click or Enter)
+form.addEventListener("submit", (event) => {
+  event.preventDefault();          // stop the page from reloading
+  const city = cityInput.value.trim();
+  getWeather(city);
+});
