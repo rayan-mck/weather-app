@@ -61,10 +61,11 @@ async function getWeather(city) {
     for (let i = 0; i < 5; i++) {
       const dayCode = daily.weather_code[i]
       const dayDescription = weatherCodes[dayCode] || "Unknown";
-      
+
       forecastHTML += `
      <div class="day">
     <p>${daily.time[i]}</p>
+    <p>${dayDescription}</p>
     <p>Max: ${daily.temperature_2m_max[i]}°C</p>
     <p>Min: ${daily.temperature_2m_min[i]}°C</p>
     
