@@ -44,12 +44,33 @@ async function getWeather(city) {
 
     // 2. Coordinates → weather
     const weatherRes = await fetch(
-      `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code,wind_speed_10m`
+      `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto`
     );
-    if (!geoRes.ok) {
-      throw new Error("Geocoding request failed");
-    }
+    
+    
+    if (!weatherRes.ok) {
+      throw new Error("Weather request failed");
+}
     const weatherData = await weatherRes.json();
+
+    const daily = weatherData.daily;
+    console.log(daily);
+   
+    let forecastHTML = "";
+
+    for (let i = 0; i < 5; i++) {
+      const dayCode = daily.weather_code[i]
+      const dayDescription = weatherCodes[dayCode] || "Unknown";
+      
+      forecastHTML += `
+     <div class="day">
+    <p>${daily.time[i]}</p>
+    <p>Max: ${daily.temperature_2m_max[i]}°C</p>
+    <p>Min: ${daily.temperature_2m_min[i]}°C</p>
+    
+      </div>
+`;
+    }
 
     const current = weatherData.current;
     const code = current.weather_code;
@@ -59,6 +80,8 @@ async function getWeather(city) {
     <p>${description}</p>
     <p>Temperature: ${current.temperature_2m}°C</p>
     <p>Wind: ${current.wind_speed_10m} km/h</p>
+    <h3>5-Day Forecast</h3>
+    ${forecastHTML}
    
   `;
   }
@@ -81,6 +104,7 @@ const result = document.getElementById("result");
 
 form.addEventListener("submit", (event) => {
 
+
   event.preventDefault();
 
   // stop the page from reloading
@@ -92,3 +116,5 @@ form.addEventListener("submit", (event) => {
 
   getWeather(city);
 });
+
+
