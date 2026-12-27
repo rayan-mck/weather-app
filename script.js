@@ -64,7 +64,7 @@ async function getWeather(city) {
 
       forecastHTML += `
      <div class="day">
-    <p>${daily.time[i]}</p>
+    <p>${new Date(daily.time[i]).toLocaleDateString("en-US", { weekday: "long" })}</p>
     <p>${dayDescription}</p>
     <p>Max: ${daily.temperature_2m_max[i]}°C</p>
     <p>Min: ${daily.temperature_2m_min[i]}°C</p>
