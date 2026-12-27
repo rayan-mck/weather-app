@@ -82,8 +82,7 @@ async function getWeather(city) {
     <p>Temperature: ${current.temperature_2m}°C</p>
     <p>Wind: ${current.wind_speed_10m} km/h</p>
     <h3>5-Day Forecast</h3>
-    ${forecastHTML}
-   
+    <div class="forecast">${forecastHTML}</div>   
   `;
   }
 
